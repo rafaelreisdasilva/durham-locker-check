@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The People vs. The Locker</title>
+<title>Green Light for Green Lockers?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -47,18 +47,21 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 <header class="bar0">
   <div class="wrap">
     <span class="live"><i></i>LIVE</span>
-    <span class="show">THE PEOPLE vs. THE LOCKER</span>
-    <span class="where">Amazon Sustainability Tribunal · Durham, NC</span>
+    <span class="show">GREEN LIGHT FOR GREEN LOCKERS?</span>
+    <span class="where">Amazon sign-off meeting · Durham, NC</span>
     <span class="clock num" id="clock"></span>
   </div>
 </header>
 <section class="wrap hero">
-  <h1>Is “Lockers: the green way to deliver” greenwashing?</h1>
-  <p>Evidence on screen: grams of CO₂ per parcel, doorstep delivery vs. Amazon locker, counting every gram from the van to the customer’s door, or to the customer’s car.</p>
-  <div class="exh" role="group" aria-label="Exhibits">
-    <button data-x="scene-5" aria-pressed="false"><b>Exhibit A · The forgotten trip</b><span>South Durham, gas van</span></button>
-    <button data-x="scene-6" aria-pressed="false"><b>Exhibit B · Electric vans</b><span>Same locker, electric van</span></button>
-    <button data-x="scene-7" aria-pressed="false"><b>Exhibit C · The workplace locker</b><span>Duke parking garage</span></button>
+  <h1>Can the CSO sign “Lockers: the green way to deliver”?</h1>
+  <p>The independent review, live: grams of CO₂ per parcel, doorstep delivery vs. Amazon locker, for one parcel from the depot into the customer’s hands, the trip to the locker included.</p>
+  <div class="exh" role="group" aria-label="Review moments">
+    <button data-x="scene-5" aria-pressed="false"><b>Scene 5 · The trip</b><span>South Durham, gas van</span></button>
+    <button data-x="scene-6" aria-pressed="false"><b>Scene 6 · Electric vans</b><span>Same locker, electric van</span></button>
+    <button data-x="scene-7" aria-pressed="false"><b>Scene 7 · Workplace pilot</b><span>Duke West Campus garage</span></button>
+    <button data-x="site-dorms" aria-pressed="false"><b>Scene 8 · Dorms</b><span>Site vote result</span></button>
+    <button data-x="site-gas" aria-pressed="false"><b>Scene 8 · Gas stations</b><span>Site vote result</span></button>
+    <button data-x="site-garages" aria-pressed="false"><b>Scene 8 · Garages</b><span>Site vote result</span></button>
     <button data-x="free" aria-pressed="false"><b>Open floor</b><span>Any case, any inputs</span></button>
   </div>
 </section>
@@ -108,7 +111,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
     </div>
     <div class="fig"><svg id="dchart" role="img" aria-label="CO2 per parcel by distance to the locker, locker vs doorstep"></svg></div>
     <p class="cap" id="figCap"></p>
-    <div class="l3"><span class="a">EXPERT WITNESS</span><span class="b">Senior Sustainability Analyst · Amazon HQ Seattle</span></div>
+    <div class="l3"><span class="a">INDEPENDENT EXPERT</span><span class="b">Sustainability consultant · Fuqua MBA</span></div>
   </section>
 
 <style>
@@ -127,12 +130,17 @@ input[type=range]{width:100%;height:32px;accent-color:var(--red)}
 .reset{margin-top:16px;min-height:44px;width:100%;border:1px solid var(--soft);background:transparent;color:var(--ink);border-radius:6px;font:600 14px Inter,Arial,sans-serif;cursor:pointer}
 </style>
   <aside class="ctrl">
-    <h2>Control room</h2>
-    <div class="c"><label for="case">Case before the tribunal</label><select id="case"></select></div>
+    <h2>Review panel</h2>
+    <div class="c"><label for="case">Locker under review</label><select id="case"></select></div>
     <div class="jury">
-      <div class="hd" style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><label for="car">Jury vote: pickups made by car</label><output id="oCar"></output></div>
+      <div class="hd" style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><label for="car">Class data: pickups made by car</label><output id="oCar"></output></div>
       <input type="range" id="car" min="0" max="100" step="1">
-      <p class="small" style="margin:4px 0 0">Show of hands in the room, then set it here.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:6px">
+        <label for="hUsed" style="font-size:13px">Hands: used a locker<input id="hUsed" type="number" min="0" inputmode="numeric" style="width:100%;min-height:40px;font:16px Inter,Arial,sans-serif;background:var(--stage);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px"></label>
+        <label for="hDrove" style="font-size:13px">…and drove there<input id="hDrove" type="number" min="0" inputmode="numeric" style="width:100%;min-height:40px;font:16px Inter,Arial,sans-serif;background:var(--stage);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px"></label>
+        <button id="hApply" type="button" style="min-height:40px;padding:6px 12px;border:0;border-radius:6px;background:var(--red);color:#fff;font:600 14px Inter,Arial,sans-serif;cursor:pointer">Use</button>
+      </div>
+      <p class="small" style="margin:6px 0 0" id="hMsg">Two shows of hands in Scene 5; the share goes into the model.</p>
     </div>
     <div class="c"><div class="hd"><label for="dist">Distance to the locker, one way</label><output id="oDist"></output></div><input type="range" id="dist" min="0" max="12" step="0.01"></div>
     <div class="c"><div class="hd"><label for="only">Car pickups made only for the parcel</label><output id="oOnly"></output></div><input type="range" id="only" min="0" max="100" step="1"></div>
@@ -141,7 +149,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--red)}
     <div class="c"><label>Delivery van</label><div class="seg" id="van"><button data-v="gas" aria-pressed="true">Gas · 0.77 kg/mi</button><button data-v="ev" aria-pressed="false">Electric · 0.18 kg/mi</button></div></div>
     <div class="c"><label>Customer’s car</label><div class="seg" id="cev"><button data-v="gas" aria-pressed="true">Gas · 0.40 kg/mi</button><button data-v="ev" aria-pressed="false">Electric · 0.09 kg/mi</button></div></div>
     <div class="c"><label>Van saving per skipped stop</label><div class="seg" id="marg"><button data-v="1" aria-pressed="true">Average stop</button><button data-v="0.5" aria-pressed="false">Half (marginal)</button></div></div>
-    <button class="reset" id="reset" type="button">Reset to the evidence</button>
+    <button class="reset" id="reset" type="button">Reset to the review values</button>
   </aside>
 </div>
 
@@ -166,7 +174,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--red)}
 @media(max-width:600px){.row,.axis{grid-template-columns:1fr}.axis>span{display:none}.rl small{display:inline;margin-left:6px}}
 </style>
 <section class="sec">
-  <h2>Evidence board: every locker in Durham</h2>
+  <h2>Every locker in Durham</h2>
   <p class="lead">CO₂ saved (blue, left) or added (orange, right) per parcel when it goes to a locker instead of the doorstep. Gas van. Click a case to put it on the main screen.</p>
   <div class="board">
     <div class="legend"><span><i style="background:var(--save)"></i>Locker saves CO₂</span><span><i style="background:var(--lose)"></i>Locker adds CO₂</span><span><i style="background:var(--neutral)"></i>Under 2 g either way</span><span><i style="background:var(--lose);background-image:repeating-linear-gradient(135deg,transparent 0 6px,rgba(255,255,255,.4) 6px 9px)"></i>Bar runs past ±200 g</span></div>
@@ -190,7 +198,7 @@ tr.sub td{font-weight:700;color:var(--mute);font-size:12px;border-bottom:0;paddi
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute)}}
 </style>
 <section class="sec">
-  <h2>Cross-examination: does the result hold?</h2>
+  <h2>The review: does the result hold?</h2>
   <div class="two">
     <div class="card">
       <h3>Change one assumption at a time</h3>
@@ -212,7 +220,7 @@ tr.sub td{font-weight:700;color:var(--mute);font-size:12px;border-bottom:0;paddi
       </table></div>
     </div>
     <div class="card">
-      <h3>Stakeout: Circle K, Woodcroft Pkwy</h3>
+      <h3>The journalist’s count: Circle K, Woodcroft Pkwy</h3>
       <p class="small" style="margin:2px 0 0">Friday, Dec 4, 3:11–4:45 pm. 94 minutes at one locker.</p>
       <table class="stack log">
         <thead><tr><th>Time</th><th>Who</th><th>Arrived by</th><th>What happened</th></tr></thead>
@@ -242,7 +250,7 @@ footer{font-size:12px;color:var(--mute);padding:6px 0 26px}
 @keyframes run{to{transform:translateX(-50%)}}
 </style>
 <section class="sec">
-  <h2>The sentence: where the next lockers go</h2>
+  <h2>The plan: where the next lockers go</h2>
   <div class="recs">
     <div><h3>Where people already go</h3><p>Workplaces first: Duke (about 48,000 staff) and Research Triangle Park (55,000+), plus offices, daycares, schools and park-and-ride lots.</p></div>
     <div><h3>One locker per complex</h3><p>The single delivery point of an apartment complex, or a subdivision entrance within 0.3 mi of homes, so the van stops once.</p></div>
@@ -253,7 +261,7 @@ footer{font-size:12px;color:var(--mute);padding:6px 0 26px}
   </div>
   <p class="final">A locker is only as green as the trip to it.</p>
 </section>
-<footer>Team 4 analysis for Durham, December 2026. Inputs: US Census (tracts 22 and 20.20), Google Maps drives from 10 homes per area, our Circle K count, EPA emission factors and Durham’s grid, Pitney Bowes parcel data, Giuliano et al. (2022), Schnieder et al. (2021). The campaign on trial is fictional; Amazon has made no such climate claim. OPERATNS 898, Duke Fuqua.</footer>
+<footer>Team 4 analysis for Durham, December 2026. Inputs: US Census (tracts 22 and 20.20), Google Maps drives from 10 homes per area, our Circle K count, EPA emission factors and Durham’s grid, Pitney Bowes parcel data, Giuliano et al. (2022), Schnieder et al. (2021). The campaign and the workplace pilot are fictional; Amazon has made no such climate claim. OPERATNS 898, Duke Fuqua.</footer>
 </main>
 <div class="tick" aria-hidden="true"><span class="tag">BREAKING</span><div class="run" id="run"></div></div>
 
@@ -264,13 +272,13 @@ const EF={gasVan:8.887/11.5, evVan:100/153*GRID, gasCar:0.40, evCar:0.32*GRID};
 const K=0.75, PPH=171*6.9/23.1/365;
 const AREAS={campus:{hh:1732,A:0.27,stops:14,c:1.2,fail:0},downtown:{hh:1977,A:0.6,pps:3,c:1.4451345755693583,fail:0.05},south:{hh:3705,A:6.3,pps:1,c:1.1710858585858586,fail:0.05}};
 const CASES=[
- {id:"campus",g:"Today’s lockers",name:"East Campus, next to the dorms",area:"campus",dist:0.1,car:0,only:51.2,det:0.1,removed:0,note:"First-years walk to the lockers, and Duke’s mail center still takes their other parcels, so the van skips no stop."},
+ {id:"campus",g:"Today’s lockers",name:"East Campus, next to the dorms",area:"campus",dist:0.1,car:0,only:51.2,det:0.1,removed:0,note:"First-years walk to the lockers, but without them their parcels would go to Duke’s mail center, where the van stops anyway. The locker saves the van nothing."},
  {id:"down",g:"Today’s lockers",name:"Downtown, 0.7 mi away",area:"downtown",dist:0.698,car:67,only:51.2,det:0.1,removed:1,note:"Trinity Food Mart, at the edge of downtown. Average drive from 10 homes: 0.7 mi. One van stop already serves three apartments."},
  {id:"south",g:"Today’s lockers",name:"South Durham, 3.7 mi away",area:"south",dist:3.71,car:90,only:51.2,det:3.06,removed:1,note:"The Circle K on Woodcroft Pkwy. Average drive from 10 homes: 3.7 mi. Stopping there on the way to Southpoint adds 3.1 mi."},
  {id:"core",g:"Possible new lockers",name:"Downtown core, 0.5 mi away",area:"downtown",dist:0.32*1.4451345755693583,car:60,only:51.2,det:0.1,removed:1,note:"A new locker in the middle of downtown. Most people won’t walk half a mile, so 60% still drive."},
  {id:"shared",g:"Possible new lockers",name:"Shared, next to apartments",area:"downtown",dist:0.1,car:10,only:51.2,det:0,removed:1,note:"One locker for several apartment buildings. Works only if whole buildings switch, so the van stops once."},
  {id:"inside",g:"Possible new lockers",name:"Inside one apartment building",area:"downtown",dist:0,car:0,only:51.2,det:0,removed:0,note:"A locker in the lobby. The van still stops at the building, so only failed deliveries are saved."},
- {id:"work",g:"Possible new lockers",name:"Workplace locker at Duke",area:"south",dist:10,car:100,only:0,det:0,removed:1,note:"South Durham commuters collect parcels in the Duke parking garage on the way home. Every commuter drives, but no extra mile is driven for the parcel."},
+ {id:"work",g:"Possible new lockers",name:"Workplace pilot, Duke garage",area:"south",dist:10,car:100,only:0,det:0,removed:1,note:"The pilot locker in a West Campus parking garage: south Durham commuters collect parcels on the way home. Every commuter drives, but no extra mile is driven for the parcel."},
  {id:"grocery",g:"Possible new lockers",name:"Grocery store, south Durham",area:"south",dist:1.8*1.1710858585858586,car:90,only:10,det:0.1,removed:1,note:"At the supermarket people already use, 2.1 mi from home. Even if only 1 in 10 car pickups is made just for the parcel, it loses."}
 ];
 const S={sel:"south",van:"gas",carType:"gas",marg:1,ppp:1,over:{},exh:"free"};
@@ -321,8 +329,8 @@ function screen(){
   $("sLock").style.color=Math.abs(r.save)<2?"":r.save>0?"var(--save)":"var(--lose)";
   const v=$("verdict");
   if(Math.abs(r.save)<2){v.style.background="rgba(125,138,153,.18)";v.innerHTML=`<b style="color:var(--soft)">No harm, no benefit</b><span>The locker changes less than 2 g per parcel.</span>`}
-  else if(r.save>0){v.style.background="rgba(94,155,216,.16)";v.innerHTML=`<b style="color:var(--save)">Green claim holds</b><span>The locker saves ${kg(r.save)} of CO₂ per parcel.</span>`}
-  else{v.style.background="rgba(217,120,58,.16)";v.innerHTML=`<b style="color:var(--lose)">Greenwashing</b><span>The locker adds ${kg(-r.save)} of CO₂ per parcel.</span>`}
+  else if(r.save>0){v.style.background="rgba(94,155,216,.16)";v.innerHTML=`<b style="color:var(--save)">Can be signed green</b><span>The locker saves ${kg(r.save)} of CO₂ per parcel.</span>`}
+  else{v.style.background="rgba(217,120,58,.16)";v.innerHTML=`<b style="color:var(--lose)">Greenwashing: no sign-off</b><span>The locker adds ${kg(-r.save)} of CO₂ per parcel.</span>`}
   $("kBeD").textContent=r.door-r.vanPart<0.01?"none":dist(r.beD);
   $("kBeS").textContent=!isFinite(r.beS)||r.beS>=1?"any":(r.beS*100).toFixed(r.beS<0.1?1:0)+"%";
   $("kTrip").textContent=r.trip>0?kg(r.trip):"none";
@@ -355,7 +363,7 @@ function drawD(c,r){
   $("figCap").textContent=`Orange dot: the average home, ${c.dist.toFixed(1)} mi from the locker. `+(cross!==null?`With this mix of trips, the locker stops paying off beyond ${dist(cross)} (open circle).`:(at(0)>=r.door?"With this mix of trips, the locker loses even next door.":"The locker stays below doorstep across this range."));
 }
 const ro=new ResizeObserver(()=>screen());ro.observe(svg);
-const EXH={"scene-5":{sel:"south",van:"gas",carType:"gas"},"scene-6":{sel:"south",van:"ev",carType:"gas"},"scene-7":{sel:"work",van:"gas",carType:"gas"}};
+const EXH={"scene-5":{sel:"south",van:"gas",carType:"gas"},"scene-6":{sel:"south",van:"ev",carType:"gas"},"scene-7":{sel:"work",van:"gas",carType:"gas"},"site-dorms":{sel:"campus",van:"gas",carType:"gas"},"site-gas":{sel:"south",van:"gas",carType:"gas"},"site-garages":{sel:"work",van:"gas",carType:"gas"}};
 function setExh(x,apply=true){
   S.exh=x;document.querySelectorAll(".exh button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.x===x)));
   if(apply&&EXH[x]){S.over={};S.marg=1;S.ppp=1;Object.assign(S,EXH[x])}
@@ -368,6 +376,10 @@ window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(EXH[
 function tick(){$("clock").textContent=new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}
 tick();const clk=setInterval(tick,15000);
 function render(){setCtl();bars();screen()}
+$("hApply").onclick=()=>{const u=parseInt($("hUsed").value,10),d=parseInt($("hDrove").value,10);
+  if(!(u>0)||!(d>=0)||d>u){$("hMsg").textContent="Enter how many used a locker (above 0) and how many of them drove (not more).";return}
+  const pct=Math.round(d/u*100);$("hMsg").textContent=`${d} of ${u} drove: ${pct}% by car.`;
+  S.over[S.sel]=Object.assign({},S.over[S.sel]||{},{car:pct});render()};
 function setOver(k,v){S.over[S.sel]=Object.assign({},S.over[S.sel]||{},{[k]:v});if(S.exh!=="free")setExh("free",false);render()}
 $("case").onchange=e=>{S.sel=e.target.value;setExh("free",false);render()};
 for(const id of ["dist","car","only","det"])$(id).oninput=e=>setOver(id,parseFloat(e.target.value));
