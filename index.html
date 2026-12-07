@@ -53,7 +53,59 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
     <span class="where r">Giovanna Cristoforo, Lead Expert</span>
   </div>
 </header>
-<section class="wrap hero">
+<style>
+.views{border-bottom:1px solid var(--line);background:var(--bg)}
+.views .wrap{display:flex;gap:4px;flex-wrap:wrap}
+.views button{background:none;border:0;border-bottom:2px solid transparent;color:var(--soft);font:600 14px/1 Inter,Arial,sans-serif;padding:14px 12px 12px;cursor:pointer;min-height:44px}
+.views button:hover{color:var(--ink)}
+.views button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.field{padding-block:26px 30px}
+.field h1{font-size:clamp(24px,3vw,32px);font-weight:600;max-width:36ch}
+.field .lead{color:var(--soft);max-width:78ch;margin:8px 0 0;font-size:15px}
+.obs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.obs div{background:var(--stage);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14px;color:var(--soft)}
+.obs b{display:block;color:var(--ink);font:600 20px/1.2 Inter,Arial,sans-serif;margin-bottom:2px}
+@media(max-width:760px){.obs{grid-template-columns:1fr}}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:1000px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.gal{grid-template-columns:1fr}}
+.gal figure{margin:0;background:var(--stage);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.gal figure.big{grid-column:span 2;grid-row:span 2}
+@media(max-width:480px){.gal figure.big{grid-column:auto;grid-row:auto}}
+.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--panel)}
+.gal figure.big{display:flex;flex-direction:column}
+.gal figure.big img{aspect-ratio:auto;flex:1 1 0;min-height:0;height:auto}
+@media(max-width:480px){.gal figure.big img{flex:none;aspect-ratio:3/4}}
+.gal figcaption{padding:9px 12px 11px;font-size:13px;color:var(--soft);line-height:1.4}
+.gal figcaption b{color:var(--ink);font-weight:600}
+</style>
+<nav class="views" aria-label="Views"><div class="wrap" role="tablist">
+  <button role="tab" id="vA" aria-selected="true" data-v="assess">Assessment</button>
+  <button role="tab" id="vF" aria-selected="false" data-v="field">Field visit: Circle K, Woodcroft Pkwy</button>
+</div></nav>
+<section class="wrap field" id="field" hidden>
+  <p class="eyebrow">Site inspection · South Durham · Friday, Dec 4, 3:11–4:45 pm</p>
+  <h1>The locker under review: Circle K, Woodcroft Pkwy at Fayetteville Rd</h1>
+  <p class="lead">An Amazon locker on the side wall of a gas-station store on a four-lane arterial in south Durham. The setting explains the model’s result: the site is built for arriving by car.</p>
+  <div class="obs">
+    <div><b>Steps from parking</b>The locker faces the parking spaces, next to the ice chest. Customers can pull up, collect and leave.</div>
+    <div><b>94 minutes, 2 visits, both by car</b>A courier dropping one parcel on a longer route, and a customer who came only for the parcel.</div>
+    <div><b>Average home 3.7 mi away</b>Drive measured from 10 homes in the area; walking here means crossing a busy arterial.</div>
+  </div>
+  <div class="gal">
+    <figure class="big"><img src="img/locker.jpg" alt="Amazon locker named Litro on the brick side wall of the Circle K store" loading="lazy"><figcaption><b>The locker (“Litro”).</b> Amazon locker on the store’s side wall, under the canopy.</figcaption></figure>
+    <figure><img src="img/locker-parking.jpg" alt="Locker beside the ice chest with parking spaces and bollards in front" loading="lazy"><figcaption><b>Parking at the door.</b> Spaces sit a few steps from the locker.</figcaption></figure>
+    <figure><img src="img/storefront.jpg" alt="Circle K storefront with the locker at the left end" loading="lazy"><figcaption><b>The store.</b> The locker is at the left end of the building.</figcaption></figure>
+    <figure><img src="img/pumps.jpg" alt="Cars fuelling under the Circle K canopy near Woodcroft Pkwy" loading="lazy"><figcaption><b>Fuel pumps.</b> Most visitors arrive by car.</figcaption></figure>
+    <figure><img src="img/walkway.jpg" alt="Walkway beside the locker, a pedestrian crossing the lot from parked cars" loading="lazy"><figcaption><b>The walkway.</b> Visitors cross from parked cars.</figcaption></figure>
+    <figure><img src="img/fayetteville-rd.jpg" alt="The gas station seen across Fayetteville Rd" loading="lazy"><figcaption><b>Fayetteville Rd.</b> A wide arterial separates the site from homes.</figcaption></figure>
+    <figure><img src="img/arterial.jpg" alt="Four-lane road with sidewalk leading to the gas station at dusk" loading="lazy"><figcaption><b>Approach on foot.</b> Sidewalk along a four-lane road.</figcaption></figure>
+    <figure><img src="img/side-view.jpg" alt="Locker and ice chest behind a row of red bollards at the parking edge" loading="lazy"><figcaption><b>Drive-up layout.</b> Bollards and parking line the locker’s side.</figcaption></figure>
+    <figure><img src="img/timestamp.jpg" alt="Wristwatch showing Friday 4, 16:41 in front of the store" loading="lazy"><figcaption><b>Count timestamp.</b> Friday, Dec 4, 4:41 pm.</figcaption></figure>
+  </div>
+  <p class="small" style="margin-top:14px">Photos: Team 4 site visit, December 2026.</p>
+</section>
+<section class="wrap hero" id="hero">
   <p class="eyebrow">Green Light for Green Lockers? · Prepared for Amazon’s CSO · Durham, NC</p>
   <h1>Can the CSO sign “Lockers: the green way to deliver”?</h1>
   <p class="bl"><b>Bottom line:</b> only where nobody drives for the parcel.</p>
@@ -109,7 +161,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .meth b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
 @media(max-width:920px){.meth{grid-template-columns:1fr}}
 </style>
-<main class="wrap">
+<main class="wrap" id="assess">
 <div class="stage">
   <section class="mapc">
     <h2>Durham locker sites</h2>
@@ -228,6 +280,8 @@ th{color:var(--soft);font-weight:600;font-size:13px}
 tr.sub td{font-weight:700;color:var(--mute);font-size:12px;border-bottom:0;padding-top:12px;text-transform:uppercase;letter-spacing:.05em}
 .l{color:var(--lose);font-weight:700}.w{color:var(--save);font-weight:700}
 .log td,.log th{text-align:left}
+.seeph{background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:8px 12px;font:600 13px Inter,Arial,sans-serif;cursor:pointer;min-height:40px}
+.seeph:hover{border-color:var(--soft)}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute)}}
 </style>
 <section class="sec">
@@ -262,6 +316,7 @@ tr.sub td{font-weight:700;color:var(--mute);font-size:12px;border-bottom:0;paddi
           <tr><td class="num">3:40 pm</td><td>Customer</td><td>Car</td><td>Came only for the parcel; lives around the corner</td></tr>
         </tbody>
       </table>
+      <p class="small"><button type="button" class="seeph" onclick="document.getElementById('vF').click()">See the site photos →</button></p>
       <p class="small">Clerk: “Customers usually come by car.” Studies: 43–70% of locker pickups are by car.</p>
     </div>
   </div>
@@ -440,9 +495,14 @@ for(const id of ["dist","car","only","det"])$(id).oninput=e=>setOver(id,parseFlo
 $("ppp").oninput=e=>{S.ppp=parseFloat(e.target.value);setExh("free",false);render()};
 for(const [id,k] of [["van","van"],["cev","carType"],["marg","marg"]])$(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{S[k]=k==="marg"?parseFloat(b.dataset.v):b.dataset.v;setExh("free",false);render()});
 $("reset").onclick=()=>{S.over={};S.van="gas";S.carType="gas";S.marg=1;S.ppp=1;setExh("free",false);render()};
+function setView(v){const f=v==="field";$("field").hidden=!f;$("assess").hidden=f;$("hero").hidden=f;$("vA").setAttribute("aria-selected",String(!f));$("vF").setAttribute("aria-selected",String(f));
+  try{history.replaceState(null,"",f?"#field":(S.exh==="free"?location.pathname:"#"+S.exh))}catch(e){}if(!f)render();window.scrollTo(0,0)}
+document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>setView(b.dataset.v));
+window.addEventListener("hashchange",()=>{if(location.hash==="#field")setView("field")});
 window.__calc=(id,o)=>calc(inp(CASES.find(x=>x.id===id)),o||{});
 const h0=location.hash.slice(1);setExh(EXH[h0]?h0:"scene-5");
 render();
+if(h0==="field")setView("field");
 }
 </script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
