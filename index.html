@@ -319,20 +319,20 @@ tr.sub td{font-weight:700;color:var(--mute);font-size:12px;border-bottom:0;paddi
   <div class="two">
     <div class="card">
       <h3>Change one assumption at a time</h3>
-      <p class="small" style="margin:2px 0 0">g CO₂ per parcel. + adds CO₂, − saves CO₂.</p>
+      <p class="small" style="margin:2px 0 0">CO₂ per parcel. + adds, − saves.</p>
       <div class="scroll"><table>
         <thead><tr><th>Test</th><th>South Durham today</th><th>Workplace locker</th><th>Shared locker</th></tr></thead>
         <tbody>
-          <tr><td>Base case, gas van</td><td class="num l">+1,827</td><td class="num w">−79</td><td class="num w">−20</td></tr>
-          <tr><td>Each input at its low or high value</td><td class="num l">+557 to +2,303</td><td>–</td><td>–</td></tr>
+          <tr><td>Base case, gas van</td><td class="num l">+1.8 kg</td><td class="num w">−79 g</td><td class="num w">−20 g</td></tr>
+          <tr><td>Each input at its low or high value</td><td class="num l">+557 g to +2.3 kg</td><td>–</td><td>–</td></tr>
           <tr class="sub"><td colspan="4">Van side</td></tr>
-          <tr><td>Van saves only half a stop</td><td class="num l">+1,866</td><td class="num w">−39</td><td class="num w">−8</td></tr>
-          <tr><td>Electric van on Durham’s grid</td><td class="num l">+1,887</td><td class="num w">−19</td><td class="num w">−1.5</td></tr>
-          <tr><td>Van brings 1 parcel per locker visit</td><td class="num l">+1,901</td><td class="num w">−4</td><td class="num l">+48</td></tr>
-          <tr><td>Van brings 10 parcels per visit</td><td class="num l">+1,834</td><td class="num w">−71</td><td class="num w">−13</td></tr>
+          <tr><td>Van saves only half a stop</td><td class="num l">+1.9 kg</td><td class="num w">−39 g</td><td class="num w">−8 g</td></tr>
+          <tr><td>Electric van on Durham’s grid</td><td class="num l">+1.9 kg</td><td class="num w">−19 g</td><td class="num w">−1.5 g</td></tr>
+          <tr><td>Van brings 1 parcel per locker visit</td><td class="num l">+1.9 kg</td><td class="num w">−4 g</td><td class="num l">+48 g</td></tr>
+          <tr><td>Van brings 10 parcels per visit</td><td class="num l">+1.8 kg</td><td class="num w">−71 g</td><td class="num w">−13 g</td></tr>
           <tr class="sub"><td colspan="4">Customer side</td></tr>
-          <tr><td>Every customer drives an electric car</td><td class="num l">+350</td><td class="num w">−79</td><td class="num w">−23</td></tr>
-          <tr><td>Dutch car use by distance</td><td class="num l">+1,620 to +2,119</td><td>–</td><td class="num w">−17 to −23</td></tr>
+          <tr><td>Every customer drives an electric car</td><td class="num l">+350 g</td><td class="num w">−79 g</td><td class="num w">−23 g</td></tr>
+          <tr><td>Dutch car use by distance</td><td class="num l">+1.6 kg to +2.1 kg</td><td>–</td><td class="num w">−17 g to −23 g</td></tr>
         </tbody>
       </table></div>
     </div>
@@ -412,6 +412,8 @@ function calc(c,o={}){
 }
 const $=id=>document.getElementById(id);
 const g0=v=>{const a=Math.abs(v);return a>=100?Math.round(a).toLocaleString("en-US"):a.toFixed(1)};
+const gp=v=>{const a=Math.abs(v);if(a<0.5)return["0","g"];if(a<10)return[a.toFixed(1),"g"];if(a<1000)return[String(Math.round(a)),"g"];return[(a/1000).toFixed(1),"kg"]};
+const gw=v=>gp(v).join(" ");const gh=v=>{const[n,u]=gp(v);return`${n}<small>${u}</small>`};
 const kg=v=>v>=1000?(v/1000).toFixed(1)+" kg":Math.round(v)+" g";
 const dist=mi=>mi<0.5?`${mi.toFixed(2)} mi (${Math.round(mi*5280/10)*10} ft)`:`${mi.toFixed(1)} mi`;
 function bars(){
@@ -421,7 +423,7 @@ function bars(){
     const r=calc(inp(c),{van:"gas",carType:"gas",marg:1,ppp:1}),added=-r.save,cap=200,w=Math.min(Math.abs(added),cap)/cap*40,clip=Math.abs(added)>cap;
     const tiny=Math.abs(added)<2,col=tiny?"var(--neutral)":added>0?"var(--lose)":"var(--save)";
     const pos=added>=0?`left:50%;width:${w}%`:`right:50%;width:${w}%`;
-    const lab=(tiny?"±":added>0?"+":"−")+g0(added)+" g";
+    const lab=(tiny?"±":added>0?"+":"−")+gw(added);
     const lp=clip?`right:4px;color:var(--stage);background:${col};padding:0 4px;border-radius:3px`:(added>=0?`left:calc(50% + ${w}% + 6px)`:`right:calc(50% + ${w}% + 6px)`);
     h+=`<button class="row" aria-pressed="${c.id===S.sel}" data-id="${c.id}"><span class="rl">${c.name}<small>${tiny?"no real effect":added>0?"adds CO₂":"saves CO₂"}</small></span><span class="track"><span class="bar${added<0?" neg":""}${clip?" clip":""}" style="${pos};background-color:${col}"></span><span class="val num" style="${lp}">${lab}</span></span></button>`;
   }
@@ -441,10 +443,10 @@ function setCtl(){
 }
 function screen(){
   const c=inp(CASES.find(x=>x.id===S.sel)),r=calc(c);
-  $("sDoor").innerHTML=`${g0(r.door)}<small>g</small>`;
-  $("sLock").innerHTML=`${g0(r.lock)}<small>g</small>`;
-  $("subDoor").textContent=`van ${g0(r.door)} g`;
-  const z=v=>Math.abs(v)<0.05?"0":g0(v);$("subLock").textContent=`van ${z(r.vanPart)} g + customer trip ${z(r.lock-r.vanPart)} g`;
+  $("sDoor").innerHTML=gh(r.door);
+  $("sLock").innerHTML=gh(r.lock);
+  $("subDoor").textContent=`van ${gw(r.door)}`;
+  $("subLock").textContent=`van ${gw(r.vanPart)} + customer trip ${gw(r.lock-r.vanPart)}`;
   $("sLock").style.color=Math.abs(r.save)<2?"":r.save>0?"var(--save)":"var(--lose)";
   const v=$("verdict");
   if(Math.abs(r.save)<2){v.style.background="var(--neuBg)";v.style.borderLeftColor="var(--neutral)";v.innerHTML=`<b>Expert opinion: no material effect</b><span>The locker changes less than 2 g per parcel.</span>`}
@@ -498,10 +500,10 @@ function drawMap(){
   for(const c0 of order){const c=inp(c0),r=calc(c),q=P(...LOC[c.id]),sel=c.id===S.sel;
     const col=Math.abs(r.save)<2?"var(--neutral)":r.save>0?"var(--save)":"var(--lose)";
     if(sel&&c.dist>0.05&&c.dist<=4)h+=`<circle cx="${q[0]}" cy="${q[1]}" r="${c.dist}" fill="none" stroke="${col}" stroke-opacity=".7" stroke-dasharray="4 4" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
-    h+=`<g class="pin" data-id="${c.id}" tabindex="0" role="button" aria-label="${c.name}"><title>${c.name}: ${(r.save>0?"saves ":"adds ")+g0(Math.abs(r.save))} g CO₂ per parcel</title><circle class="hit" cx="${q[0]}" cy="${q[1]}" r=".2" fill="transparent"/>`;
+    h+=`<g class="pin" data-id="${c.id}" tabindex="0" role="button" aria-label="${c.name}"><title>${c.name}: ${(r.save>0?"saves ":"adds ")+gw(r.save)} CO₂ per parcel</title><circle class="hit" cx="${q[0]}" cy="${q[1]}" r=".2" fill="transparent"/>`;
     if(sel)h+=`<circle cx="${q[0]}" cy="${q[1]}" r=".17" fill="none" stroke="#f3f5f8" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
     h+=`<circle cx="${q[0]}" cy="${q[1]}" r="${sel?.11:.075}" fill="${col}" stroke="#0d1521" stroke-width="1.5" vector-effect="non-scaling-stroke"/></g>`;
-    if(sel){const lab=(Math.abs(r.save)<2?"±":r.save>0?"−":"+")+g0(Math.abs(r.save))+" g",right=q[0]<1.2,x=q[0]+(right?.26:-.26);
+    if(sel){const lab=(Math.abs(r.save)<2?"±":r.save>0?"−":"+")+gw(r.save),right=q[0]<1.2,x=q[0]+(right?.26:-.26);
       h+=`<text x="${x}" y="${q[1]-.02}" text-anchor="${right?"start":"end"}" font-size=".22" font-weight="700" fill="#f3f5f8" paint-order="stroke" stroke="#0d1521" stroke-width=".06" stroke-linejoin="round">${c.name.split(",")[0]}</text><text x="${x}" y="${q[1]+.24}" text-anchor="${right?"start":"end"}" font-size=".2" font-weight="600" fill="${col}" paint-order="stroke" stroke="#0d1521" stroke-width=".06" stroke-linejoin="round">${lab} per parcel</text>`}}
   msvg.querySelector("#mlay").innerHTML=h;
   msvg.querySelectorAll(".pin").forEach(g=>{const go=()=>{S.sel=g.dataset.id;setExh("free",false);render()};g.onclick=go;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
@@ -515,7 +517,7 @@ function setExh(x,apply=true){
 document.querySelectorAll(".exh button").forEach(b=>b.onclick=()=>{setExh(b.dataset.x);render()});
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(EXH[h]){setExh(h);render()}});
 function qaRes(){const el=$("qaRes");if(!el)return;const c=inp(CASES.find(k=>k.id===S.sel)),r=calc(c);
-  el.innerHTML=`<div><span>Case</span><b style="font-size:15px">${c.name}</b></div><div><span>Doorstep</span><b class="num">${g0(r.door)} g</b></div><div><span>Locker</span><b class="num">${g0(r.lock)} g</b></div><div class="qv">${[...$("verdict").children].map(e=>e.textContent).join(" · ")}</div>`}
+  el.innerHTML=`<div><span>Case</span><b style="font-size:15px">${c.name}</b></div><div><span>Doorstep</span><b class="num">${gw(r.door)}</b></div><div><span>Locker</span><b class="num">${gw(r.lock)}</b></div><div class="qv">${[...$("verdict").children].map(e=>e.textContent).join(" · ")}</div>`}
 function render(){setCtl();bars();screen();drawMap();qaRes()}
 $("hApply").onclick=()=>{const u=parseInt($("hUsed").value,10),d=parseInt($("hDrove").value,10);
   if(!(u>0)||!(d>=0)||d>u){$("hMsg").textContent="Enter how many used a locker (above 0) and how many of them drove (not more).";return}
