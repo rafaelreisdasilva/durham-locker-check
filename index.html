@@ -252,7 +252,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--soft)}
   <h2>Key findings</h2>
   <div class="find" style="margin-top:12px">
     <div><b class="num">79 g</b><span>CO₂ the van saves per parcel in south Durham when the doorstep stop is skipped</span></div>
-    <div><b class="num">0.10 mi</b><span>about 520 ft: one-way drive, made only for the parcel, that cancels that saving</span></div>
+    <div><b class="num">160 m</b><span>one-way drive, made only for the parcel, that cancels that saving</span></div>
     <div><b class="num" style="color:var(--lose)">+1.8 kg</b><span>extra CO₂ per parcel at today’s south Durham gas-station locker</span></div>
     <div><b class="num" style="color:var(--save)">−79 g</b><span>saved per parcel by a workplace locker on the commute home</span></div>
   </div>
@@ -383,7 +383,7 @@ function calc(c,o={}){
 const $=id=>document.getElementById(id);
 const g0=v=>{const a=Math.abs(v);return a>=100?Math.round(a).toLocaleString("en-US"):a.toFixed(1)};
 const kg=v=>v>=1000?(v/1000).toFixed(1)+" kg":Math.round(v)+" g";
-const dist=mi=>mi<0.5?`${mi.toFixed(2)} mi (${Math.round(mi*5280/10)*10} ft)`:`${mi.toFixed(1)} mi`;
+const dist=mi=>{const m=mi*1609.34;return m<1000?`${Math.round(m/10)*10} m`:`${mi.toFixed(1)} mi`};
 function bars(){
   let h="",grp="";
   for(const c of CASES){
@@ -449,7 +449,7 @@ function drawD(c,r){
   h+=`<text x="${W-pr}" y="${yd-8}" text-anchor="end" font-size="13" font-weight="700" fill="var(--save)">Doorstep</text>`;
   h+=`<text x="${W-pr}" y="${close?yd+20:yl+(yl<yd?-8:18)}" text-anchor="end" font-size="13" font-weight="700" fill="var(--lose)">Locker</text>`;
   svg.innerHTML=h;
-  $("figCap").textContent=`Orange dot: the average home, ${c.dist.toFixed(1)} mi from the locker. `+(cross!==null?`With this mix of trips, the locker stops paying off beyond ${dist(cross)}, marked by the open circle.`:(at(0)>=r.door?"With this mix of trips, the locker loses even next door.":"The locker stays below doorstep across this range."));
+  $("figCap").textContent=`Orange dot: the average home, ${c.dist.toFixed(1)} mi from the locker. `+(cross!==null?`With this mix of trips, the locker stops paying off beyond ${dist(cross)} (open circle).`:(at(0)>=r.door?"With this mix of trips, the locker loses even next door.":"The locker stays below doorstep across this range."));
 }
 const ro=new ResizeObserver(()=>screen());ro.observe(svg);
 const LAT0=35.965,LON0=-78.92,CC=Math.cos(LAT0*Math.PI/180);
