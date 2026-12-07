@@ -29,7 +29,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .where.r{margin-left:auto}
 .brand{font:700 15px/1 Inter,Arial,sans-serif;letter-spacing:-.01em;padding-right:12px;border-right:1px solid var(--line)}
 .tagx{font:600 11px/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red);border:1px solid var(--red);border-radius:3px;padding:4px 6px}
-.eyebrow{font:600 12px/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.eyebrow{font:600 12px/1.4 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
 .find{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
 .find div{background:var(--stage);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
 .find b{display:block;font:600 22px/1.15 Inter,Arial,sans-serif;letter-spacing:-.01em}
@@ -37,6 +37,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 @media(max-width:920px){.find{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.find{grid-template-columns:1fr}}
 .hero{padding-block:26px 8px}
+.hero .bl{font-size:17px;color:var(--ink)}
 .hero h1{font-size:clamp(24px,3vw,32px);font-weight:600;max-width:36ch}
 .hero p{color:var(--soft);max-width:78ch;margin:8px 0 0;font-size:15px}
 .exh{display:flex;flex-wrap:wrap;gap:0;margin-top:18px;border-bottom:1px solid var(--line)}
@@ -48,21 +49,14 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 </style>
 <header class="bar0">
   <div class="wrap">
-    <span class="brand">Cristoforo Advisory</span><span class="tagx">Independent expert review</span><span class="show">Green Light for Green Lockers?</span>
-    <span class="where">Prepared for Amazon’s CSO · Durham, NC</span>
+    <span class="brand">Cristoforo Advisory</span><span class="tagx">Independent expert review</span>
     <span class="where r">Giovanna Cristoforo, Lead Expert</span>
   </div>
 </header>
 <section class="wrap hero">
-  <p class="eyebrow">Cristoforo Advisory · Expert opinion on a proposed climate claim</p>
+  <p class="eyebrow">Green Light for Green Lockers? · Prepared for Amazon’s CSO · Durham, NC</p>
   <h1>Can the CSO sign “Lockers: the green way to deliver”?</h1>
-  <p><b>Bottom line:</b> only where nobody drives for the parcel. Metric: grams of CO₂ per parcel, doorstep delivery vs. Amazon locker, for one parcel from the depot into the customer’s hands, the trip to the locker included.</p>
-  <div class="find">
-    <div><b class="num">79 g</b><span>CO₂ the van saves per parcel in south Durham when the doorstep stop is skipped</span></div>
-    <div><b class="num">160 m</b><span>one-way drive, made only for the parcel, that cancels that saving</span></div>
-    <div><b class="num" style="color:var(--lose)">+1.8 kg</b><span>extra CO₂ per parcel at today’s south Durham gas-station locker</span></div>
-    <div><b class="num" style="color:var(--save)">−79 g</b><span>saved per parcel by a workplace locker on the commute home</span></div>
-  </div>
+  <p class="bl"><b>Bottom line:</b> only where nobody drives for the parcel.</p>
   <div class="exh" role="group" aria-label="Review moments">
     <button data-x="scene-5" aria-pressed="false"><b>Scene 5 · The trip</b><span>South Durham, gas van</span></button>
     <button data-x="scene-6" aria-pressed="false"><b>Scene 6 · Electric vans</b><span>Same locker, electric van</span></button>
@@ -75,8 +69,18 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 </section>
 
 <style>
-.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;margin-top:18px}
-@media(max-width:920px){.stage{grid-template-columns:1fr}}
+.stage{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:18px;align-items:start}
+@media(max-width:1180px){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.ctrl{grid-column:1/-1}}
+@media(max-width:760px){.stage{grid-template-columns:1fr}}
+.mapc{background:var(--stage);border:1px solid var(--line);border-radius:8px;padding:12px;position:sticky;top:12px}
+@media(max-width:760px){.mapc{position:static}}
+.mapc h2{font-size:15px;margin:2px 4px 8px}
+#map{display:block;width:100%;height:auto;border-radius:6px;background:#0d1521}
+#map .pin{cursor:pointer}
+#map .pin:focus-visible circle.hit{stroke:var(--focus);stroke-width:2}
+.mleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--soft);margin:8px 4px 0}
+.mleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.mnote{font-size:11.5px;color:var(--mute);margin:6px 4px 0}
 .screen{background:var(--stage);border:1px solid var(--line);border-radius:8px;padding:20px;overflow:hidden}
 .caseT{font:600 19px/1.25 Inter,Arial,sans-serif}
 .caseN{color:var(--soft);font-size:14px;margin:4px 0 12px;max-width:72ch}
@@ -106,6 +110,12 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 </style>
 <main class="wrap">
 <div class="stage">
+  <section class="mapc">
+    <h2>Durham locker sites</h2>
+    <svg id="map" viewBox="-3.3 -4.05 6.1 9.2" role="img" aria-label="Street map of Durham with the reviewed locker sites, coloured by whether they save or add CO2"></svg>
+    <div class="mleg"><span><i style="background:var(--save)"></i>Saves CO₂</span><span><i style="background:var(--lose)"></i>Adds CO₂</span><span><i style="background:var(--neutral)"></i>Under 2 g</span></div>
+    <p class="mnote">Click a site to review it. Dashed ring: average drive from home to the locker. Possible new sites are placed for illustration.</p>
+  </section>
   <section class="screen" aria-live="polite">
     <div class="caseT" id="caseT"></div>
     <p class="caseN" id="caseN"></p>
@@ -184,6 +194,16 @@ input[type=range]{width:100%;height:32px;accent-color:var(--soft)}
 .axis div{position:relative;height:18px;font-size:12px;color:var(--mute)}.axis div span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 @media(max-width:600px){.row,.axis{grid-template-columns:1fr}.axis>span{display:none}.rl small{display:inline;margin-left:6px}}
 </style>
+<section class="sec">
+  <h2>Key findings</h2>
+  <div class="find" style="margin-top:12px">
+    <div><b class="num">79 g</b><span>CO₂ the van saves per parcel in south Durham when the doorstep stop is skipped</span></div>
+    <div><b class="num">160 m</b><span>one-way drive, made only for the parcel, that cancels that saving</span></div>
+    <div><b class="num" style="color:var(--lose)">+1.8 kg</b><span>extra CO₂ per parcel at today’s south Durham gas-station locker</span></div>
+    <div><b class="num" style="color:var(--save)">−79 g</b><span>saved per parcel by a workplace locker on the commute home</span></div>
+  </div>
+</section>
+
 <section class="sec">
   <h2>Site-by-site assessment</h2>
   <p class="lead">CO₂ saved (blue, left) or added (orange, right) per parcel when it goes to a locker instead of the doorstep. Gas van. Click a case to put it on the main screen.</p>
@@ -319,7 +339,7 @@ function bars(){
     h+=`<button class="row" aria-pressed="${c.id===S.sel}" data-id="${c.id}"><span class="rl">${c.name}<small>${tiny?"no real effect":added>0?"adds CO₂":"saves CO₂"}</small></span><span class="track"><span class="bar${added<0?" neg":""}${clip?" clip":""}" style="${pos};background-color:${col}"></span><span class="val num" style="${lp}">${lab}</span></span></button>`;
   }
   $("bars").innerHTML=h;
-  $("bars").querySelectorAll(".row").forEach(b=>b.onclick=()=>{S.sel=b.dataset.id;setExh("free",false);render();window.scrollTo({top:0,behavior:"smooth"})});
+  $("bars").querySelectorAll(".row").forEach(b=>b.onclick=()=>{S.sel=b.dataset.id;setExh("free",false);render();document.querySelector(".stage").scrollIntoView({behavior:"smooth"})});
 }
 $("case").innerHTML=CASES.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
 function setCtl(){
@@ -373,6 +393,30 @@ function drawD(c,r){
   $("figCap").textContent=`Orange dot: the average home, ${c.dist.toFixed(1)} mi from the locker. `+(cross!==null?`With this mix of trips, the locker stops paying off beyond ${dist(cross)} (open circle).`:(at(0)>=r.door?"With this mix of trips, the locker loses even next door.":"The locker stays below doorstep across this range."));
 }
 const ro=new ResizeObserver(()=>screen());ro.observe(svg);
+const LAT0=35.965,LON0=-78.92,CC=Math.cos(LAT0*Math.PI/180);
+const P=(la,lo)=>[(lo-LON0)*CC*69.17,(LAT0-la)*69.05];
+const LOC={campus:[36.0076,-78.9157],down:[36.0036,-78.9062],south:[35.9120,-78.9440],core:[35.9958,-78.9012],shared:[35.9918,-78.8950],inside:[35.9992,-78.8975],work:[36.0035,-78.9420],grocery:[35.9050,-78.9560]};
+const ZONES=[["Duke West",[36.0060,-78.9440],"end"],["Duke East",[36.0150,-78.9157],"middle"],["Downtown",[35.9865,-78.8975],"middle"],["South Durham",[35.8975,-78.9480],"middle"]];
+let MAPD=null,MBASE=null;const msvg=$("map"),NS="http://www.w3.org/2000/svg";
+fetch("durham.json").then(r=>r.ok?r.json():null).then(d=>{if(d){MAPD=d;MBASE=null;drawMap()}}).catch(()=>{});
+function drawMap(){
+  if(!MBASE){let b='<g id="mbase">';
+    if(MAPD){b+=`<path d="${MAPD.city}" fill="#121c29" stroke="#263447" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="${MAPD.streets}" fill="none" stroke="#223044" stroke-width=".6" vector-effect="non-scaling-stroke"/><path d="${MAPD.major}" fill="none" stroke="#3b4c63" stroke-width="1.4" vector-effect="non-scaling-stroke"/>`}
+    b+='</g><g id="mlay"></g>';msvg.innerHTML=b;MBASE=true}
+  let h="";
+  for(const [n,ll,a] of ZONES){const q=P(...ll);h+=`<text x="${q[0]}" y="${q[1]}" text-anchor="${a}" font-size=".2" font-weight="600" fill="#8594a5" letter-spacing=".01">${n}</text>`}
+  const order=CASES.slice().sort((a,b)=>(a.id===S.sel)-(b.id===S.sel));
+  for(const c0 of order){const c=inp(c0),r=calc(c),q=P(...LOC[c.id]),sel=c.id===S.sel;
+    const col=Math.abs(r.save)<2?"var(--neutral)":r.save>0?"var(--save)":"var(--lose)";
+    if(sel&&c.dist>0.05&&c.dist<=4)h+=`<circle cx="${q[0]}" cy="${q[1]}" r="${c.dist}" fill="none" stroke="${col}" stroke-opacity=".7" stroke-dasharray="4 4" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
+    h+=`<g class="pin" data-id="${c.id}" tabindex="0" role="button" aria-label="${c.name}"><title>${c.name}: ${(r.save>0?"saves ":"adds ")+g0(Math.abs(r.save))} g CO₂ per parcel</title><circle class="hit" cx="${q[0]}" cy="${q[1]}" r=".2" fill="transparent"/>`;
+    if(sel)h+=`<circle cx="${q[0]}" cy="${q[1]}" r=".17" fill="none" stroke="#f3f5f8" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+    h+=`<circle cx="${q[0]}" cy="${q[1]}" r="${sel?.11:.075}" fill="${col}" stroke="#0d1521" stroke-width="1.5" vector-effect="non-scaling-stroke"/></g>`;
+    if(sel){const lab=(Math.abs(r.save)<2?"±":r.save>0?"−":"+")+g0(Math.abs(r.save))+" g",right=q[0]<1.2,x=q[0]+(right?.26:-.26);
+      h+=`<text x="${x}" y="${q[1]-.02}" text-anchor="${right?"start":"end"}" font-size=".22" font-weight="700" fill="#f3f5f8" paint-order="stroke" stroke="#0d1521" stroke-width=".06" stroke-linejoin="round">${c.name.split(",")[0]}</text><text x="${x}" y="${q[1]+.24}" text-anchor="${right?"start":"end"}" font-size=".2" font-weight="600" fill="${col}" paint-order="stroke" stroke="#0d1521" stroke-width=".06" stroke-linejoin="round">${lab} per parcel</text>`}}
+  msvg.querySelector("#mlay").innerHTML=h;
+  msvg.querySelectorAll(".pin").forEach(g=>{const go=()=>{S.sel=g.dataset.id;setExh("free",false);render()};g.onclick=go;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
+}
 const EXH={"scene-5":{sel:"south",van:"gas",carType:"gas"},"scene-6":{sel:"south",van:"ev",carType:"gas"},"scene-7":{sel:"work",van:"gas",carType:"gas"},"site-dorms":{sel:"campus",van:"gas",carType:"gas"},"site-gas":{sel:"south",van:"gas",carType:"gas"},"site-garages":{sel:"work",van:"gas",carType:"gas"}};
 function setExh(x,apply=true){
   S.exh=x;document.querySelectorAll(".exh button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.x===x)));
@@ -381,7 +425,7 @@ function setExh(x,apply=true){
 }
 document.querySelectorAll(".exh button").forEach(b=>b.onclick=()=>{setExh(b.dataset.x);render()});
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(EXH[h]){setExh(h);render()}});
-function render(){setCtl();bars();screen()}
+function render(){setCtl();bars();screen();drawMap()}
 $("hApply").onclick=()=>{const u=parseInt($("hUsed").value,10),d=parseInt($("hDrove").value,10);
   if(!(u>0)||!(d>=0)||d>u){$("hMsg").textContent="Enter how many used a locker (above 0) and how many of them drove (not more).";return}
   const pct=Math.round(d/u*100);$("hMsg").textContent=`${d} of ${u} drove: ${pct}% by car.`;
