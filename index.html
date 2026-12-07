@@ -222,8 +222,8 @@ input[type=range]{width:100%;height:32px;accent-color:var(--soft)}
       <div class="hd" style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><label for="car">Class data: pickups made by car</label><output id="oCar"></output></div>
       <input type="range" id="car" min="0" max="100" step="1">
       <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-top:6px">
-        <label for="hUsed" style="font-size:13px">Hands: used a locker<input id="hUsed" type="number" min="0" inputmode="numeric" style="width:100%;min-height:40px;font:16px Inter,Arial,sans-serif;background:var(--stage);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px"></label>
-        <label for="hDrove" style="font-size:13px">…and drove there<input id="hDrove" type="number" min="0" inputmode="numeric" style="width:100%;min-height:40px;font:16px Inter,Arial,sans-serif;background:var(--stage);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px"></label>
+        <label for="hUsed" style="font-size:13px">Used a locker<input id="hUsed" type="number" min="0" inputmode="numeric" style="width:100%;min-height:40px;font:16px Inter,Arial,sans-serif;background:var(--stage);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px"></label>
+        <label for="hDrove" style="font-size:13px">…and drove<input id="hDrove" type="number" min="0" inputmode="numeric" style="width:100%;min-height:40px;font:16px Inter,Arial,sans-serif;background:var(--stage);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px"></label>
         <button id="hApply" type="button" style="min-height:40px;padding:6px 12px;border:0;border-radius:6px;background:var(--ink);color:var(--stage);font:600 14px Inter,Arial,sans-serif;cursor:pointer">Use</button>
       </div>
       <p class="small" style="margin:6px 0 0" id="hMsg">Two shows of hands in Scene 5; the share goes into the model.</p>
@@ -365,6 +365,35 @@ tr.sub td{font-weight:700;color:var(--mute);font-size:12px;border-bottom:0;paddi
 .recs p{margin:0;color:var(--soft);font-size:14px}
 .final{margin:28px 0 8px;padding:14px 18px;border-left:3px solid var(--red);background:var(--stage);font:600 17px/1.4 Inter,Arial,sans-serif}
 footer{font-size:12px;color:var(--mute);padding:10px 0 30px;border-top:1px solid var(--line);margin-top:24px}
+
+/* Breathing room: more line height, gaps and padding */
+body{font-size:15.5px;line-height:1.65;letter-spacing:.005em}
+p{margin-block:.5em}
+.small,.mnote,.cap,.kp span,.side .sub,.room .small,.hlkey{line-height:1.6}
+.hero{padding-block:32px 12px}.hero h1{line-height:1.25;margin-top:6px}.hero .bl{margin-top:12px}
+.eyebrow{letter-spacing:.1em;margin-bottom:12px}
+.exh{margin-top:24px}.exh button{padding:10px 18px;gap:4px}
+.stage{gap:22px;margin-top:24px}
+.screen,.room,.mapc,.ctrl,.card,.board{padding:24px}
+.mapc{padding:16px}.mapc h2{margin:2px 4px 12px}
+.caseT{line-height:1.3}.caseN{margin:8px 0 18px;line-height:1.6}
+.unit{margin-bottom:10px}
+.score{gap:14px}.side{padding:16px 18px}.side .sub{margin-top:10px}
+.verdict{margin-top:18px;padding:14px 18px;gap:6px 14px}
+.note{margin-top:12px;padding:14px 18px;line-height:1.6}
+.kp{gap:16px;margin-top:20px}.kp div{padding-top:12px}.kp span{display:block;margin-top:4px}
+.fig{margin-top:18px}.cap{margin-top:12px}.hlkey{margin-top:14px}.sig{margin-top:18px;padding-top:14px}
+.room h2{margin-bottom:6px}.jury{margin-top:16px;padding:16px}.jury label{line-height:1.5}
+.c{margin-top:18px}
+.sec{margin-top:52px}.sec h2{margin-bottom:6px}.sec .lead{line-height:1.6}
+.find,.recs,.obs,.gal{gap:16px}.find div,.recs div,.obs div{padding:16px 18px;line-height:1.6}
+.qahead{padding-block:30px 6px}.qagrid{gap:22px;margin-top:20px}.qares{padding:18px 20px;gap:16px}
+th,td{padding:9px 10px 9px 0}
+.views .wrap{gap:10px;padding-block:12px}
+#map text{letter-spacing:0}
+.stage{grid-template-columns:minmax(0,.9fr) minmax(0,1.35fr) minmax(0,.95fr)}
+@media(max-width:1180px){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}}
+@media(max-width:760px){.stage{grid-template-columns:1fr}}
 </style>
 <section class="sec">
   <h2>Expert recommendations</h2>
