@@ -43,7 +43,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .exh{display:flex;flex-wrap:wrap;gap:0;margin-top:18px;border-bottom:1px solid var(--line)}
 .exh button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:52px;padding:8px 14px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--soft);cursor:pointer;text-align:left;font:inherit}
 .exh button:hover{color:var(--ink)}
-.exh button b{font:600 14px/1.2 Inter,Arial,sans-serif}
+.exh button b{font:600 14px/1.2 Inter,Arial,sans-serif;display:flex;align-items:center;gap:7px}
+.exh button b em{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--panel);border:1px solid var(--line);font-size:11px;color:var(--soft)}
+.exh button[aria-pressed=true] b em{background:var(--red);border-color:var(--red);color:#fff}
 .exh button span{font-size:12px;color:var(--mute)}
 .exh button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--red)}
 </style>
@@ -55,10 +57,11 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 </header>
 <style>
 .views{border-bottom:1px solid var(--line);background:var(--bg)}
-.views .wrap{display:flex;gap:4px;flex-wrap:wrap}
-.views button{background:none;border:0;border-bottom:2px solid transparent;color:var(--soft);font:600 14px/1 Inter,Arial,sans-serif;padding:14px 12px 12px;cursor:pointer;min-height:44px}
-.views button:hover{color:var(--ink)}
-.views button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+.views .wrap{display:flex;gap:8px;flex-wrap:wrap;padding-block:10px}
+.views button{display:inline-flex;align-items:center;gap:8px;background:var(--stage);border:1px solid var(--line);border-radius:999px;color:var(--soft);font:600 14px/1 Inter,Arial,sans-serif;padding:10px 16px;cursor:pointer;min-height:42px}
+.views button i{width:8px;height:8px;border-radius:50%;background:var(--tc)}
+.views button:hover{color:var(--ink);border-color:var(--tc)}
+.views button[aria-selected=true]{color:var(--ink);border-color:var(--tc);background:color-mix(in srgb,var(--tc) 18%,var(--stage))}
 .field{padding-block:26px 30px}
 .field h1{font-size:clamp(24px,3vw,32px);font-weight:600;max-width:36ch}
 .field .lead{color:var(--soft);max-width:78ch;margin:8px 0 0;font-size:15px}
@@ -80,8 +83,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .gal figcaption b{color:var(--ink);font-weight:600}
 </style>
 <nav class="views" aria-label="Views"><div class="wrap" role="tablist">
-  <button role="tab" id="vA" aria-selected="true" data-v="assess">Assessment</button>
-  <button role="tab" id="vF" aria-selected="false" data-v="field">Field visit: Circle K, Woodcroft Pkwy</button>
+  <button role="tab" id="vA" aria-selected="true" data-v="assess" style="--tc:#ff5a4f"><i></i>Live dashboard</button>
+  <button role="tab" id="vF" aria-selected="false" data-v="field" style="--tc:#e0a43a"><i></i>Field visit: Circle K</button>
+  <button role="tab" id="vQ" aria-selected="false" data-v="qa" style="--tc:#5e9bd8"><i></i>Q&amp;A: all data</button>
 </div></nav>
 <section class="wrap field" id="field" hidden>
   <p class="eyebrow">Site inspection · South Durham · Friday, Dec 4, 3:11–4:45 pm</p>
@@ -110,19 +114,18 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
   <h1>Can the CSO sign “Lockers: the green way to deliver”?</h1>
   <p class="bl"><b>Bottom line:</b> only where nobody drives for the parcel.</p>
   <div class="exh" role="group" aria-label="Review moments">
-    <button data-x="scene-5" aria-pressed="false"><b>Scene 5 · The trip</b><span>South Durham, gas van</span></button>
-    <button data-x="scene-6" aria-pressed="false"><b>Scene 6 · Electric vans</b><span>Same locker, electric van</span></button>
-    <button data-x="scene-7" aria-pressed="false"><b>Scene 7 · Workplace pilot</b><span>Duke West Campus garage</span></button>
-    <button data-x="site-dorms" aria-pressed="false"><b>Scene 8 · Dorms</b><span>Site option</span></button>
-    <button data-x="site-gas" aria-pressed="false"><b>Scene 8 · Gas stations</b><span>Site option</span></button>
-    <button data-x="site-garages" aria-pressed="false"><b>Scene 8 · Garages</b><span>Site option</span></button>
-    <button data-x="free" aria-pressed="false"><b>Open floor</b><span>Any case, any inputs</span></button>
+    <button data-x="scene-5" aria-pressed="false"><b><em>5</em>The trip</b><span>South Durham, gas van</span></button>
+    <button data-x="scene-6" aria-pressed="false"><b><em>6</em>Electric vans</b><span>Same locker, electric van</span></button>
+    <button data-x="scene-7" aria-pressed="false"><b><em>7</em>Workplace</b><span>Duke West Campus garage</span></button>
+    <button data-x="site-dorms" aria-pressed="false"><b><em>8</em>Dorms</b><span>Site option</span></button>
+    <button data-x="site-gas" aria-pressed="false"><b><em>8</em>Gas stations</b><span>Site option</span></button>
+    <button data-x="site-garages" aria-pressed="false"><b><em>8</em>Garages</b><span>Site option</span></button>
   </div>
 </section>
 
 <style>
-.stage{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:18px;align-items:start}
-@media(max-width:1180px){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.ctrl{grid-column:1/-1}}
+.stage{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.4fr) minmax(0,.8fr);gap:16px;margin-top:18px;align-items:start}
+@media(max-width:1180px){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.room{grid-column:1/-1}}
 @media(max-width:760px){.stage{grid-template-columns:1fr}}
 .mapc{background:var(--stage);border:1px solid var(--line);border-radius:8px;padding:12px;position:sticky;top:12px}
 @media(max-width:760px){.mapc{position:static}}
@@ -197,16 +200,19 @@ select{width:100%;min-height:44px;padding:8px;border:1px solid var(--line);borde
 .c{margin-top:14px}.c .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .c output{font:600 14px/1 Inter,Arial,sans-serif;font-variant-numeric:tabular-nums}
 input[type=range]{width:100%;height:32px;accent-color:var(--soft)}
-.jury{margin-top:14px;padding:12px;background:var(--panel);border-radius:6px}
+.jury{margin-top:12px;padding:12px;background:var(--panel);border-radius:6px}
+.room{background:var(--stage);border:1px solid var(--line);border-radius:8px;padding:18px}
+.room h2{font-size:16px}
+.lnk{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;font:inherit;cursor:pointer}
 .jury output{font-size:18px!important}
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .seg button{min-height:40px;padding:6px 12px;border:1px solid var(--line);background:var(--stage);color:var(--ink);border-radius:6px;font:500 14px Inter,Arial,sans-serif;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .reset{margin-top:16px;min-height:44px;width:100%;border:1px solid var(--soft);background:transparent;color:var(--ink);border-radius:6px;font:600 14px Inter,Arial,sans-serif;cursor:pointer}
 </style>
-  <aside class="ctrl">
-    <h2>Assumptions under test</h2>
-    <div class="c"><label for="case">Locker under review</label><select id="case"></select></div>
+  <aside class="room">
+    <h2>Room data</h2>
+    <p class="small" style="margin:4px 0 0">Scene 5: the class’s show of hands goes straight into the model.</p>
     <div class="jury">
       <div class="hd" style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><label for="car">Class data: pickups made by car</label><output id="oCar"></output></div>
       <input type="range" id="car" min="0" max="100" step="1">
@@ -217,6 +223,27 @@ input[type=range]{width:100%;height:32px;accent-color:var(--soft)}
       </div>
       <p class="small" style="margin:6px 0 0" id="hMsg">Two shows of hands in Scene 5; the share goes into the model.</p>
     </div>
+    <p class="small" style="margin:12px 0 0">Other inputs and every sensitivity test are in the <button type="button" class="lnk" onclick="document.getElementById('vQ').click()">Q&amp;A tab</button>.</p>
+  </aside>
+</div>
+
+</main>
+<style>
+.qahead{padding-block:22px 4px}.qahead h1{font-size:clamp(22px,2.6vw,28px);font-weight:600}.qahead .lead{color:var(--soft);margin:6px 0 0}
+.qagrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;margin-top:16px;align-items:start}
+@media(max-width:900px){.qagrid{grid-template-columns:1fr}}
+.qagrid .ctrl{position:sticky;top:12px}@media(max-width:900px){.qagrid .ctrl{position:static}}
+.qares{background:var(--stage);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-bottom:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.qares div span{display:block;font-size:12px;color:var(--mute)}.qares div b{font:600 20px/1.2 Inter,Arial,sans-serif}
+.qares .qv{grid-column:1/-1;font-size:14px;color:var(--soft)}
+@media(max-width:480px){.qares{grid-template-columns:1fr 1fr}}
+</style>
+<main class="wrap" id="qa" hidden>
+<section class="qahead"><p class="eyebrow">Q&amp;A · Every input and test behind the opinion</p><h1>Q&amp;A: all the data</h1><p class="lead">Change any assumption on the left. The selected case and every site update live.</p></section>
+<div class="qagrid">
+  <aside class="ctrl">
+    <h2>Assumptions under test</h2>
+    <div class="c"><label for="case">Locker under review</label><select id="case"></select></div>
     <div class="c"><div class="hd"><label for="dist">Distance to the locker, one way</label><output id="oDist"></output></div><input type="range" id="dist" min="0" max="12" step="0.01"></div>
     <div class="c"><div class="hd"><label for="only">Car pickups made only for the parcel</label><output id="oOnly"></output></div><input type="range" id="only" min="0" max="100" step="1"></div>
     <div class="c"><div class="hd"><label for="det">Detour when the pickup rides on an errand</label><output id="oDet"></output></div><input type="range" id="det" min="0" max="4" step="0.02"></div>
@@ -226,8 +253,20 @@ input[type=range]{width:100%;height:32px;accent-color:var(--soft)}
     <div class="c"><label>Van saving per skipped stop</label><div class="seg" id="marg"><button data-v="1" aria-pressed="true">Average stop</button><button data-v="0.5" aria-pressed="false">Half (marginal)</button></div></div>
     <button class="reset" id="reset" type="button">Reset to base-case assumptions</button>
   </aside>
-</div>
+  <div class="qaright">
+    <div class="qares" id="qaRes"></div>
+    <section class="sec" style="margin-top:0">
+  <h2>Site-by-site assessment</h2>
+  <p class="lead">CO₂ saved (blue, left) or added (orange, right) per parcel when it goes to a locker instead of the doorstep. Gas van. Click a case to select it.</p>
+  <div class="board">
+    <div class="legend"><span><i style="background:var(--save)"></i>Locker saves CO₂</span><span><i style="background:var(--lose)"></i>Locker adds CO₂</span><span><i style="background:var(--neutral)"></i>Under 2 g either way</span><span><i style="background:var(--lose);background-image:repeating-linear-gradient(135deg,transparent 0 6px,rgba(255,255,255,.4) 6px 9px)"></i>Bar runs past ±200 g</span></div>
+    <div id="bars"></div>
+    <div class="axis"><span></span><div><span style="left:10%">−200 g</span><span style="left:50%">0</span><span style="left:90%">+200 g</span></div></div>
+  </div>
+</section>
 
+  </div>
+</div>
 <style>
 .sec{margin-top:40px}
 .sec h2{font-size:clamp(19px,2vw,22px)}
@@ -258,15 +297,6 @@ input[type=range]{width:100%;height:32px;accent-color:var(--soft)}
   </div>
 </section>
 
-<section class="sec">
-  <h2>Site-by-site assessment</h2>
-  <p class="lead">CO₂ saved (blue, left) or added (orange, right) per parcel when it goes to a locker instead of the doorstep. Gas van. Click a case to put it on the main screen.</p>
-  <div class="board">
-    <div class="legend"><span><i style="background:var(--save)"></i>Locker saves CO₂</span><span><i style="background:var(--lose)"></i>Locker adds CO₂</span><span><i style="background:var(--neutral)"></i>Under 2 g either way</span><span><i style="background:var(--lose);background-image:repeating-linear-gradient(135deg,transparent 0 6px,rgba(255,255,255,.4) 6px 9px)"></i>Bar runs past ±200 g</span></div>
-    <div id="bars"></div>
-    <div class="axis"><span></span><div><span style="left:10%">−200 g</span><span style="left:50%">0</span><span style="left:90%">+200 g</span></div></div>
-  </div>
-</section>
 
 <style>
 .two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;margin-top:12px}
@@ -396,7 +426,7 @@ function bars(){
     h+=`<button class="row" aria-pressed="${c.id===S.sel}" data-id="${c.id}"><span class="rl">${c.name}<small>${tiny?"no real effect":added>0?"adds CO₂":"saves CO₂"}</small></span><span class="track"><span class="bar${added<0?" neg":""}${clip?" clip":""}" style="${pos};background-color:${col}"></span><span class="val num" style="${lp}">${lab}</span></span></button>`;
   }
   $("bars").innerHTML=h;
-  $("bars").querySelectorAll(".row").forEach(b=>b.onclick=()=>{S.sel=b.dataset.id;setExh("free",false);render();document.querySelector(".stage").scrollIntoView({behavior:"smooth"})});
+  $("bars").querySelectorAll(".row").forEach(b=>b.onclick=()=>{S.sel=b.dataset.id;setExh("free",false);render();(VIEW==="qa"?$("qaRes"):document.querySelector(".stage")).scrollIntoView({behavior:"smooth",block:"center"})});
 }
 $("case").innerHTML=CASES.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
 function setCtl(){
@@ -480,11 +510,13 @@ const EXH={"scene-5":{sel:"south",van:"gas",carType:"gas"},"scene-6":{sel:"south
 function setExh(x,apply=true){
   S.exh=x;document.querySelectorAll(".exh button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.x===x)));
   if(apply&&EXH[x]){S.over={};S.marg=1;S.ppp=1;Object.assign(S,EXH[x])}
-  try{history.replaceState(null,"",x==="free"?location.pathname:"#"+x)}catch(e){}
+  if(typeof VIEW==="undefined"||VIEW==="assess"){try{history.replaceState(null,"",x==="free"?location.pathname:"#"+x)}catch(e){}}
 }
 document.querySelectorAll(".exh button").forEach(b=>b.onclick=()=>{setExh(b.dataset.x);render()});
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(EXH[h]){setExh(h);render()}});
-function render(){setCtl();bars();screen();drawMap()}
+function qaRes(){const el=$("qaRes");if(!el)return;const c=inp(CASES.find(k=>k.id===S.sel)),r=calc(c);
+  el.innerHTML=`<div><span>Case</span><b style="font-size:15px">${c.name}</b></div><div><span>Doorstep</span><b class="num">${g0(r.door)} g</b></div><div><span>Locker</span><b class="num">${g0(r.lock)} g</b></div><div class="qv">${[...$("verdict").children].map(e=>e.textContent).join(" · ")}</div>`}
+function render(){setCtl();bars();screen();drawMap();qaRes()}
 $("hApply").onclick=()=>{const u=parseInt($("hUsed").value,10),d=parseInt($("hDrove").value,10);
   if(!(u>0)||!(d>=0)||d>u){$("hMsg").textContent="Enter how many used a locker (above 0) and how many of them drove (not more).";return}
   const pct=Math.round(d/u*100);$("hMsg").textContent=`${d} of ${u} drove: ${pct}% by car.`;
@@ -495,14 +527,16 @@ for(const id of ["dist","car","only","det"])$(id).oninput=e=>setOver(id,parseFlo
 $("ppp").oninput=e=>{S.ppp=parseFloat(e.target.value);setExh("free",false);render()};
 for(const [id,k] of [["van","van"],["cev","carType"],["marg","marg"]])$(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{S[k]=k==="marg"?parseFloat(b.dataset.v):b.dataset.v;setExh("free",false);render()});
 $("reset").onclick=()=>{S.over={};S.van="gas";S.carType="gas";S.marg=1;S.ppp=1;setExh("free",false);render()};
-function setView(v){const f=v==="field";$("field").hidden=!f;$("assess").hidden=f;$("hero").hidden=f;$("vA").setAttribute("aria-selected",String(!f));$("vF").setAttribute("aria-selected",String(f));
-  try{history.replaceState(null,"",f?"#field":(S.exh==="free"?location.pathname:"#"+S.exh))}catch(e){}if(!f)render();window.scrollTo(0,0)}
+let VIEW="assess";
+function setView(v){VIEW=v;$("field").hidden=v!=="field";$("assess").hidden=v!=="assess";$("qa").hidden=v!=="qa";$("hero").hidden=v!=="assess";
+  [["vA","assess"],["vF","field"],["vQ","qa"]].forEach(([id,k])=>$(id).setAttribute("aria-selected",String(k===v)));
+  try{history.replaceState(null,"",v==="assess"?(S.exh==="free"?location.pathname:"#"+S.exh):"#"+v)}catch(e){}if(v!=="field")render();window.scrollTo(0,0)}
 document.querySelectorAll(".views button").forEach(b=>b.onclick=()=>setView(b.dataset.v));
-window.addEventListener("hashchange",()=>{if(location.hash==="#field")setView("field")});
+window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h==="field"||h==="qa")setView(h)});
 window.__calc=(id,o)=>calc(inp(CASES.find(x=>x.id===id)),o||{});
 const h0=location.hash.slice(1);setExh(EXH[h0]?h0:"scene-5");
 render();
-if(h0==="field")setView("field");
+if(h0==="field"||h0==="qa")setView(h0);
 }
 </script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
