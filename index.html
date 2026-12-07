@@ -7,9 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light;--bg:#f6f7f9;--stage:#ffffff;--panel:#f1f3f6;--line:#dde2e8;--ink:#17202b;--soft:#4a5563;--mute:#6b7685;--red:#1f3a5f;--save:#2f6fb0;--lose:#c2611f;--neutral:#8a94a1;--saveBg:rgba(47,111,176,.09);--loseBg:rgba(194,97,31,.09);--neuBg:rgba(138,148,161,.12);--focus:#1f3a5f}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11161d;--stage:#171e27;--panel:#1d2530;--line:#2c3643;--ink:#e9edf2;--soft:#b3bdc9;--mute:#8592a2;--red:#9db6d6;--save:#6fa6dc;--lose:#e08a4f;--neutral:#7d8a99;--saveBg:rgba(111,166,220,.12);--loseBg:rgba(224,138,79,.12);--neuBg:rgba(125,138,153,.16);--focus:#9db6d6;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#11161d;--stage:#171e27;--panel:#1d2530;--line:#2c3643;--ink:#e9edf2;--soft:#b3bdc9;--mute:#8592a2;--red:#9db6d6;--save:#6fa6dc;--lose:#e08a4f;--neutral:#7d8a99;--saveBg:rgba(111,166,220,.12);--loseBg:rgba(224,138,79,.12);--neuBg:rgba(125,138,153,.16);--focus:#9db6d6;color-scheme:dark}
+:root{color-scheme:dark;--bg:#0a1018;--stage:#111a26;--panel:#16212f;--line:#263447;--ink:#f3f5f8;--soft:#b6c2cf;--mute:#8594a5;--red:#ff3b30;--save:#5e9bd8;--lose:#d9783a;--neutral:#7d8a99;--saveBg:rgba(94,155,216,.14);--loseBg:rgba(217,120,58,.14);--neuBg:rgba(125,138,153,.16);--focus:#ffffff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Inter,Arial,sans-serif;font-weight:600;line-height:1.2;margin:0;text-wrap:balance;letter-spacing:-.01em}
@@ -24,11 +22,19 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 <body>
 
 <style>
-.bar0{background:var(--stage);border-bottom:1px solid var(--line)}
+.bar0{background:#060a10;border-bottom:1px solid var(--line)}
 .bar0 .wrap{display:flex;align-items:center;gap:8px 14px;min-height:52px;flex-wrap:wrap;padding-block:6px}
 .show{font:600 14px/1 Inter,Arial,sans-serif;color:var(--ink)}
 .where{color:var(--mute);font-size:13px}
 .where.r{margin-left:auto}
+.tagx{font:600 11px/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red);border:1px solid var(--red);border-radius:3px;padding:4px 6px}
+.eyebrow{font:600 12px/1 Inter,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+.find{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.find div{background:var(--stage);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.find b{display:block;font:600 22px/1.15 Inter,Arial,sans-serif;letter-spacing:-.01em}
+.find span{font-size:13px;color:var(--soft)}
+@media(max-width:920px){.find{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.find{grid-template-columns:1fr}}
 .hero{padding-block:26px 8px}
 .hero h1{font-size:clamp(24px,3vw,32px);font-weight:600;max-width:36ch}
 .hero p{color:var(--soft);max-width:78ch;margin:8px 0 0;font-size:15px}
@@ -41,14 +47,21 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 </style>
 <header class="bar0">
   <div class="wrap">
-    <span class="show">Green Light for Green Lockers?</span>
-    <span class="where">Parcel locker CO₂ review · Durham, NC</span>
-    <span class="where r">Team 4 · Sustainable Operations, Duke Fuqua</span>
+    <span class="tagx">Independent expert review</span><span class="show">Green Light for Green Lockers?</span>
+    <span class="where">Prepared for Amazon’s Chief Sustainability Officer · Durham, NC</span>
+    <span class="where r">Sustainability consultant · Fuqua MBA</span>
   </div>
 </header>
 <section class="wrap hero">
+  <p class="eyebrow">Expert opinion on a proposed climate claim</p>
   <h1>Can the CSO sign “Lockers: the green way to deliver”?</h1>
-  <p>Grams of CO₂ per parcel, doorstep delivery vs. Amazon locker, for one parcel from the depot into the customer’s hands, the trip to the locker included.</p>
+  <p><b>Bottom line:</b> only where nobody drives for the parcel. Metric: grams of CO₂ per parcel, doorstep delivery vs. Amazon locker, for one parcel from the depot into the customer’s hands, the trip to the locker included.</p>
+  <div class="find">
+    <div><b class="num">79 g</b><span>CO₂ the van saves per parcel in south Durham when the doorstep stop is skipped</span></div>
+    <div><b class="num">160 m</b><span>one-way drive, made only for the parcel, that cancels that saving</span></div>
+    <div><b class="num" style="color:var(--lose)">+1.8 kg</b><span>extra CO₂ per parcel at today’s south Durham gas-station locker</span></div>
+    <div><b class="num" style="color:var(--save)">−79 g</b><span>saved per parcel by a workplace locker on the commute home</span></div>
+  </div>
   <div class="exh" role="group" aria-label="Review moments">
     <button data-x="scene-5" aria-pressed="false"><b>Scene 5 · The trip</b><span>South Durham, gas van</span></button>
     <button data-x="scene-6" aria-pressed="false"><b>Scene 6 · Electric vans</b><span>Same locker, electric van</span></button>
@@ -83,6 +96,12 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 @media(max-width:600px){.score{grid-template-columns:1fr}.vs{justify-content:center}.kp{grid-template-columns:1fr 1fr}}
 .fig{position:relative;min-height:340px;margin-top:12px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .cap{font-size:13px;color:var(--soft);margin:6px 0 0}
+.sig{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+.sig span{color:var(--red);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:11px;margin-right:10px}
+.meth{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.meth div{border-top:2px solid var(--line);padding-top:8px;font-size:14px;color:var(--soft)}
+.meth b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+@media(max-width:920px){.meth{grid-template-columns:1fr}}
 </style>
 <main class="wrap">
 <div class="stage">
@@ -102,6 +121,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
     </div>
     <div class="fig"><svg id="dchart" role="img" aria-label="CO2 per parcel by distance to the locker, locker vs doorstep"></svg></div>
     <p class="cap" id="figCap"></p>
+    <p class="sig"><span>Independent expert</span>Sustainability consultant · Fuqua MBA</p>
   </section>
 
 <style>
@@ -111,7 +131,7 @@ label{display:block;font-size:14px;color:var(--soft)}
 select{width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--stage);color:var(--ink);font:16px Inter,Arial,sans-serif;margin-top:4px}
 .c{margin-top:14px}.c .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .c output{font:600 14px/1 Inter,Arial,sans-serif;font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;height:32px;accent-color:var(--red)}
+input[type=range]{width:100%;height:32px;accent-color:var(--soft)}
 .jury{margin-top:14px;padding:12px;background:var(--panel);border-radius:6px}
 .jury output{font-size:18px!important}
 .seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
@@ -120,7 +140,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--red)}
 .reset{margin-top:16px;min-height:44px;width:100%;border:1px solid var(--soft);background:transparent;color:var(--ink);border-radius:6px;font:600 14px Inter,Arial,sans-serif;cursor:pointer}
 </style>
   <aside class="ctrl">
-    <h2>Inputs</h2>
+    <h2>Assumptions under test</h2>
     <div class="c"><label for="case">Locker under review</label><select id="case"></select></div>
     <div class="jury">
       <div class="hd" style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><label for="car">Class data: pickups made by car</label><output id="oCar"></output></div>
@@ -139,7 +159,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--red)}
     <div class="c"><label>Delivery van</label><div class="seg" id="van"><button data-v="gas" aria-pressed="true">Gas · 0.77 kg/mi</button><button data-v="ev" aria-pressed="false">Electric · 0.18 kg/mi</button></div></div>
     <div class="c"><label>Customer’s car</label><div class="seg" id="cev"><button data-v="gas" aria-pressed="true">Gas · 0.40 kg/mi</button><button data-v="ev" aria-pressed="false">Electric · 0.09 kg/mi</button></div></div>
     <div class="c"><label>Van saving per skipped stop</label><div class="seg" id="marg"><button data-v="1" aria-pressed="true">Average stop</button><button data-v="0.5" aria-pressed="false">Half (marginal)</button></div></div>
-    <button class="reset" id="reset" type="button">Reset to the review values</button>
+    <button class="reset" id="reset" type="button">Reset to base-case assumptions</button>
   </aside>
 </div>
 
@@ -164,7 +184,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--red)}
 @media(max-width:600px){.row,.axis{grid-template-columns:1fr}.axis>span{display:none}.rl small{display:inline;margin-left:6px}}
 </style>
 <section class="sec">
-  <h2>Every locker in Durham</h2>
+  <h2>Site-by-site assessment</h2>
   <p class="lead">CO₂ saved (blue, left) or added (orange, right) per parcel when it goes to a locker instead of the doorstep. Gas van. Click a case to put it on the main screen.</p>
   <div class="board">
     <div class="legend"><span><i style="background:var(--save)"></i>Locker saves CO₂</span><span><i style="background:var(--lose)"></i>Locker adds CO₂</span><span><i style="background:var(--neutral)"></i>Under 2 g either way</span><span><i style="background:var(--lose);background-image:repeating-linear-gradient(135deg,transparent 0 6px,rgba(255,255,255,.4) 6px 9px)"></i>Bar runs past ±200 g</span></div>
@@ -188,7 +208,7 @@ tr.sub td{font-weight:700;color:var(--mute);font-size:12px;border-bottom:0;paddi
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute)}}
 </style>
 <section class="sec">
-  <h2>Sensitivity: does the result hold?</h2>
+  <h2>Robustness: does the opinion hold?</h2>
   <div class="two">
     <div class="card">
       <h3>Change one assumption at a time</h3>
@@ -234,7 +254,7 @@ tr.sub td{font-weight:700;color:var(--mute);font-size:12px;border-bottom:0;paddi
 footer{font-size:12px;color:var(--mute);padding:10px 0 30px;border-top:1px solid var(--line);margin-top:24px}
 </style>
 <section class="sec">
-  <h2>Recommendations</h2>
+  <h2>Expert recommendations</h2>
   <div class="recs">
     <div><h3>Where people already go</h3><p>Workplaces first: Duke (about 48,000 staff) and Research Triangle Park (55,000+), plus offices, daycares, schools and park-and-ride lots.</p></div>
     <div><h3>One locker per complex</h3><p>The single delivery point of an apartment complex, or a subdivision entrance within 0.3 mi of homes, so the van stops once.</p></div>
@@ -243,6 +263,12 @@ footer{font-size:12px;color:var(--mute);padding:10px 0 30px;border-top:1px solid
     <div><h3>Fewer, fuller pickups</h3><p>Three parcels per pickup cut the south Durham loss from 1,827 g to 557 g. A weekly locker day bundles them.</p></div>
     <div><h3>Run them cleaner</h3><p>Longer hold times, returns in the same visit, lockers shared by all carriers, cargo-bike restocking, solar power.</p></div>
   </div>
+  <section class="sec" style="margin-top:34px"><h2>Method</h2>
+  <div class="meth">
+    <div><b>Scope</b>One parcel, from the depot to the customer’s hands, including the customer’s trip to the locker.</div>
+    <div><b>Van side</b>Route miles per stop from area, homes and road detour (k·c·√(A/stops)), times EPA van emission factors; the locker removes the doorstep stop.</div>
+    <div><b>Customer side</b>Share of pickups by car × trips made only for the parcel (round trip) or as an errand detour, times 0.40 kg CO₂ per car mile.</div>
+  </div></section>
   <p class="final">A locker is only as green as the trip to it.</p>
 </section>
 <footer>Team 4 analysis for Durham, December 2026. Inputs: US Census (tracts 22 and 20.20), Google Maps drives from 10 homes per area, our Circle K count, EPA emission factors and Durham’s grid, Pitney Bowes parcel data, Giuliano et al. (2022), Schnieder et al. (2021). The campaign and the workplace pilot are fictional; Amazon has made no such climate claim. OPERATNS 898, Duke Fuqua.</footer>
@@ -311,9 +337,9 @@ function screen(){
   $("sLock").innerHTML=`${g0(r.lock)}<small>g</small>`;
   $("sLock").style.color=Math.abs(r.save)<2?"":r.save>0?"var(--save)":"var(--lose)";
   const v=$("verdict");
-  if(Math.abs(r.save)<2){v.style.background="var(--neuBg)";v.style.borderLeftColor="var(--neutral)";v.innerHTML=`<b>No material effect</b><span>The locker changes less than 2 g per parcel.</span>`}
-  else if(r.save>0){v.style.background="var(--saveBg)";v.style.borderLeftColor="var(--save)";v.innerHTML=`<b style="color:var(--save)">Green claim supported</b><span>The locker saves ${kg(r.save)} of CO₂ per parcel.</span>`}
-  else{v.style.background="var(--loseBg)";v.style.borderLeftColor="var(--lose)";v.innerHTML=`<b style="color:var(--lose)">Green claim not supported</b><span>The locker adds ${kg(-r.save)} of CO₂ per parcel.</span>`}
+  if(Math.abs(r.save)<2){v.style.background="var(--neuBg)";v.style.borderLeftColor="var(--neutral)";v.innerHTML=`<b>Expert opinion: no material effect</b><span>The locker changes less than 2 g per parcel.</span>`}
+  else if(r.save>0){v.style.background="var(--saveBg)";v.style.borderLeftColor="var(--save)";v.innerHTML=`<b style="color:var(--save)">Expert opinion: claim supported</b><span>The locker saves ${kg(r.save)} of CO₂ per parcel.</span>`}
+  else{v.style.background="var(--loseBg)";v.style.borderLeftColor="var(--lose)";v.innerHTML=`<b style="color:var(--lose)">Expert opinion: claim not supported</b><span>The locker adds ${kg(-r.save)} of CO₂ per parcel.</span>`}
   $("kBeD").textContent=r.door-r.vanPart<0.01?"none":dist(r.beD);
   $("kBeS").textContent=!isFinite(r.beS)||r.beS>=1?"any":(r.beS*100).toFixed(r.beS<0.1?1:0)+"%";
   $("kTrip").textContent=r.trip>0?kg(r.trip):"none";
