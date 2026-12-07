@@ -90,7 +90,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .side .big{font:600 clamp(32px,4.4vw,46px)/1.05 Inter,Arial,sans-serif;letter-spacing:-.02em;margin-top:8px}
 .side .big small{font-size:.38em;font-weight:600;color:var(--soft);margin-left:4px}
 .unit{font-size:12px;color:var(--mute);margin:0 0 6px;letter-spacing:.02em}
-.side .sub{font-size:13px;color:var(--mute);margin-top:6px;white-space:nowrap}
+.side .sub{font-size:13px;color:var(--soft);margin-top:6px;white-space:normal}
 .vs{display:flex;align-items:center;font:500 13px/1 Inter,Arial,sans-serif;color:var(--mute)}
 .verdict{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:12px;padding:10px 14px;border-radius:6px;border-left:3px solid var(--neutral)}
 .verdict b{font:600 16px/1.2 Inter,Arial,sans-serif}
@@ -122,9 +122,9 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
     <p class="caseN" id="caseN"></p>
     <p class="unit">g CO₂ per parcel, depot to the customer’s hands</p>
     <div class="score">
-      <div class="side"><div class="lab">Doorstep</div><div class="big num" id="sDoor"></div><div class="sub">van only</div></div>
+      <div class="side"><div class="lab">Doorstep</div><div class="big num" id="sDoor"></div><div class="sub num" id="subDoor">van only</div></div>
       <div class="vs">vs</div>
-      <div class="side"><div class="lab">Locker</div><div class="big num" id="sLock"></div><div class="sub">van + customer trip</div></div>
+      <div class="side"><div class="lab">Locker</div><div class="big num" id="sLock"></div><div class="sub num" id="subLock">van + customer trip</div></div>
     </div>
     <div class="verdict" id="verdict"></div>
     <div class="kp">
@@ -358,6 +358,8 @@ function screen(){
   const c=inp(CASES.find(x=>x.id===S.sel)),r=calc(c);
   $("sDoor").innerHTML=`${g0(r.door)}<small>g</small>`;
   $("sLock").innerHTML=`${g0(r.lock)}<small>g</small>`;
+  $("subDoor").textContent=`van ${g0(r.door)} g`;
+  const z=v=>Math.abs(v)<0.05?"0":g0(v);$("subLock").textContent=`van ${z(r.vanPart)} g + customer trip ${z(r.lock-r.vanPart)} g`;
   $("sLock").style.color=Math.abs(r.save)<2?"":r.save>0?"var(--save)":"var(--lose)";
   const v=$("verdict");
   if(Math.abs(r.save)<2){v.style.background="var(--neuBg)";v.style.borderLeftColor="var(--neutral)";v.innerHTML=`<b>Expert opinion: no material effect</b><span>The locker changes less than 2 g per parcel.</span>`}
